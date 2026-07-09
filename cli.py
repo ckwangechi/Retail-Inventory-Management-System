@@ -2,6 +2,8 @@ import requests
 
 BASE_URL = "http://127.0.0.1:5000"
 
+# print("CLI started")
+
 def menu():
     while True:
         print("\nInventory Management System")
@@ -30,6 +32,8 @@ def menu():
             product_response = requests.get(f"{BASE_URL}/product/{barcode}")
             if product_response.status_code != 200:
                 print("Product not found.")
+                continue
+
             product = product_response.json()
 
             print("\nProduct Found:")
@@ -76,7 +80,7 @@ def menu():
 
         elif choice == '6':
             keyword = input("Enter search term: ")
-            response = requests.get(f"{BASE_URL}/inventory/search/{keyword}")
+            response = requests.get(f"{BASE_URL}/inventory")
             items = response.json()
             results = [
                 item for item in items
@@ -96,6 +100,6 @@ def menu():
         else:
             print("Invalid choice. Please try again.")
 
-        # Flask
-        if __name__ == "__main__":
-            menu()
+# Flask
+if __name__ == "__main__":
+    menu()
