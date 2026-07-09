@@ -1,0 +1,12 @@
+[
+    {
+        "id" : 1,
+        "product_name" : "",
+        "product_code" : "",
+        "brand" : "",
+        "product_category" : "",
+        "description" : "",
+        "price" : 0.00,
+        "quantity": 0
+    }
+]
